@@ -48,9 +48,12 @@ VESC Package (**LispBM + QML UI**) for flashing compatible scooter display firmw
    * **Desktop:** Reconnect and open **Tools → Open Qmlui App** → **Run** / **Window**.
 4. Click **1. VESC Ping** (`✓ VESC LispBM reachable`), choose a 64 KB `.bin` from `firmware/` via **2. Select .bin**, and click **3. Trigger & Flash**.
 5. Immediately press and **hold the display power button continuously until 100% is reached** and the display reboots (approx. 60–70 s over TCP). If a page fails after 3 retries, briefly release the power button, hold it again, and click **3. Resume**.
-6. Afterwards, uninstall the updater package (or re-enable your own riding LispBM script if used).
+6. Afterwards, uninstall the updater package (or re-enable your riding LispBM script, e.g. **[h11_VsettLisp_M0D](https://github.com/up2smoke/h11_VsettLisp_M0D)**).
 
 > **WARNING:** All userdata stored on the display (**PIN, NFC tags, P-settings, App-Lock & odometer**) will be erased during the update!
 
 ## Flash Demo (shortened)
 ![H11 Display Updater Flash Demo](media/flash_demo.gif)
+
+## Recommended VESC Lisp Script
+To use all features of `h11Display_vesc.bin` (`0–99+ km/h` speed readout, `P11`/`P12` live dual-motor power split, `P17` traction control, and Park mode) on VESC Firmware v7, check out **[h11_VsettLisp_M0D](https://github.com/up2smoke/h11_VsettLisp_M0D)**.
