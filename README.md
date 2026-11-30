@@ -1,6 +1,6 @@
 # H11 Display Updater
 
-VESC Package (**LispBM + QML UI**) for flashing compatible scooter display firmware directly through a VESC controller (USART1 `PA9/PA10` @ `115200 baud, 8N1`) — no external ST-Link or USB-UART adapter required.
+VESC Package for flashing compatible scooter display firmware directly through a VESC controller — no external ST-Link or USB-UART adapter required.
 
 ## Compatibility
 * **Updater itself:** Works with similarly built UART-bootloader scooter displays — e.g. **Hitway H11 / H10**, **Ausom DT2 / DT2 Pro**, as well as certain **VSETT (9/10)**, **Kaabo (Mantis 10)**, **IO Hawk (Legend / Legacy)**, and **Zero** displays *(always use firmware matching your exact display hardware!)*.
@@ -11,7 +11,7 @@ VESC Package (**LispBM + QML UI**) for flashing compatible scooter display firmw
 ![H11 Display Hardware](media/h11_display_104pct_all_symbols_active.jpg)
 
 ## VESC Display Edition Features (`h11Display_vesc.bin`)
-* **Unlock Speed Limit & P-Settings:** Real live speed (`0–99+ km/h`), starts in `ODO` view, skips unused entries (`P05`, `P08`, `P10`, `P13`, `P14`, `P20–P22`). Active P-settings:
+* **Unlock Speed Limit & P-Settings:** Real live speed (`0–199+ km/h`), starts in `ODO` view, skips unused entries (`P05`, `P08`, `P10`, `P13`, `P14`, `P20–P22`). Active P-settings:
   * `P01:` CustomBit
   * `P02:` Speed unit (`km/h` / `mph`)
   * `P03:` Battery voltage (`24–72V`)
@@ -41,7 +41,7 @@ VESC Package (**LispBM + QML UI**) for flashing compatible scooter display firmw
 * `firmware/h11Display_vesc.bin` — VESC Display Edition firmware (**Hitway H11 / H10** & **Ausom DT2 / DT2 Pro**, 64 KB full image).
 
 ## Status / Tested Hardware
-> **Verified on real H11 display & VESC (`UBOX_SINGLE_80` via TCP `Port 65102` & Android BLE):** Full 56-page flash (`0x08002000 .. 0x08008FFF`) + finalize & reboot tested and verified via QML / `.vescpkg`.
+> **Verified on real H11 display & VESC (`UBOX85150` via TCP `Port 65102` & Android BLE):** Full 56-page flash  + finalize & reboot tested and verified via QML / `.vescpkg`.
 
 ## How to Flash (inside VESC Tool)
 1. **Power on the VESC controller first** (**keep the display powered off!**).
@@ -59,4 +59,4 @@ VESC Package (**LispBM + QML UI**) for flashing compatible scooter display firmw
 ![H11 Display Updater Flash Demo](media/flash_demo.gif)
 
 ## Recommended VESC Lisp Script
-To use all features of `h11Display_vesc.bin` (`0–99+ km/h` speed readout, `P11`/`P12` live dual-motor power split, `P17` traction control, and Park mode) on VESC Firmware v7, check out **[h11_VsettLisp_M0D](https://github.com/up2smoke/h11_VsettLisp_M0D)**.
+To use all features of `h11Display_vesc.bin` (`0–199+ km/h` speed readout, `P11`/`P12` live dual-motor power split, `P17` traction control, and Park mode) on VESC Firmware v7, check out **[h11_VsettLisp_M0D](https://github.com/up2smoke/h11_VsettLisp_M0D)**.
