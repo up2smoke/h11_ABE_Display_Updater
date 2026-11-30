@@ -40,6 +40,9 @@ VESC Package (**LispBM + QML UI**) for flashing compatible scooter display firmw
 * `firmware/h11Display_fullDump_clean.bin` — Clean Stock ABE firmware (**Hitway H11 only**, 64 KB full image).
 * `firmware/h11Display_vesc.bin` — VESC Display Edition firmware (**Hitway H11 / H10** & **Ausom DT2 / DT2 Pro**, 64 KB full image).
 
+## Status / Tested Hardware
+> **Verified on real H11 display & VESC (`UBOX_SINGLE_80` via TCP `Port 65102` & Android BLE):** Full 56-page flash (`0x08002000 .. 0x08008FFF`) + finalize & reboot tested and verified via QML / `.vescpkg`.
+
 ## How to Flash (inside VESC Tool)
 1. **Power on the VESC controller first** (**keep the display powered off!**).
 2. In VESC Tool go to **VESC Packages → Load Custom → Install** and select `h11_display_iap_updater.vescpkg`.
