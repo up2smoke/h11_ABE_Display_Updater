@@ -10,7 +10,8 @@
 |---|---|
 | **Updater Package** (`h11_display_iap_updater.vescpkg`) | Works with similarly built UART-bootloader displays — e.g. **Hitway H11 / H10**, **Ausom DT2 / DT2 Pro**, and certain **VSETT (9/10)**, **Kaabo (Mantis 10)**, **IO Hawk (Legend / Legacy)**, and **Zero** displays *(always flash firmware matching your exact display hardware)*. |
 | **`firmware/h11Display_fullDump_clean.bin`** | **Hitway H11 only** — Clean Stock ABE 64 KB full image with factory NVRAM (ODO `0`, PIN `0000`, no lock/BLE binding). |
-| **`firmware/h11Display_vesc.bin`** | **VESC Display Edition** 64 KB full image — verified on **Hitway H11 / H10** and **Ausom DT2 / DT2 Pro** (other similar displays may work, untested). |
+| **`firmware/h11Display_unlocked.bin`** | **Unlocked Stock** 64 KB full image — live speed (`0–199+ km/h`), 16 unlocked P-settings (`P02`–`P23`), `TRIP` startup view, and **NFC Re-Lock** (for stock controllers or standard setups). |
+| **`firmware/h11Display_vesc.bin`** | **VESC Display Edition** 64 KB full image — 15 VESC P-settings, `ODO` startup, Matrix boot animation, Clean BLE, **NFC Re-Lock**, and VESC status icons; verified on **Hitway H11 / H10** and **Ausom DT2 / DT2 Pro** (other similar displays may work, untested). |
 
 > [!NOTE]
 > **Verified Test Hardware:** Full 56-page flash + finalize & reboot verified on a real **Hitway H11** display with VESC (`UBOX85150`) via TCP (`Port 65102`) and Android BLE.
@@ -35,7 +36,7 @@ Unused entries (`P05`, `P08`, `P10`, `P13`, `P14`, `P20–P22`) are skipped auto
 | `P15` | `30.0–65.0 V` | Low-voltage cutoff | Display battery gauge reference |
 | `P16` | Hold to reset | ODO reset | Resets display odometer |
 | `P17` | `0` / `1` | Traction control / Cruise | Live `adc-tc` toggle (`OFF` / `ON`); lights warning triangle solid when `0` |
-| `P18` | Add / Clear | NFC tag management | Display NFC unlock |
+| `P18` | Add / Clear | NFC tag management | Display NFC unlock + **NFC Re-Lock** (tap paired tag again at `0 km/h` after `2.5 s` cooldown to re-lock) |
 | `P19` | `1–3` | Display brightness | Backlight brightness level |
 | `P23` | `0000–9999` | PIN / Lock | Display boot PIN lock (Lock icon shown exclusively during PIN / NFC unlock) |
 
@@ -47,7 +48,8 @@ Unused entries (`P05`, `P08`, `P10`, `P13`, `P14`, `P20–P22`) are skipped auto
 |---|---|---|
 | `h11_display_iap_updater.vescpkg` | Ready-to-install VESC Tool package (LispBM + QML UI) | Compatible UART-bootloader displays |
 | `firmware/h11Display_fullDump_clean.bin` | Clean Stock ABE firmware (64 KB full image, factory NVRAM) | **Hitway H11 only** |
-| `firmware/h11Display_vesc.bin` | VESC Display Edition firmware (64 KB full image) | **Hitway H11 / H10** & **Ausom DT2 / DT2 Pro** |
+| `firmware/h11Display_unlocked.bin` | Unlocked Stock firmware (`0–199+ km/h`, 16 P-settings, NFC Re-Lock) | **Hitway H11 / H10** & **Ausom DT2 / DT2 Pro** |
+| `firmware/h11Display_vesc.bin` | VESC Display Edition firmware (`0–199+ km/h`, 15 VESC P-settings, Boot-Anim, Clean BLE, NFC Re-Lock) | **Hitway H11 / H10** & **Ausom DT2 / DT2 Pro** |
 
 ---
 

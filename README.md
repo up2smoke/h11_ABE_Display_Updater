@@ -2,7 +2,7 @@
 
 VESC Tool package (`h11_display_iap_updater.vescpkg`) and custom display firmware (`h11Display_vesc.bin`) for flashing compatible e-scooter displays directly through a **VESC controller** — no external ST-Link or USB-UART adapter required.
 
-Replaces the restricted Stock ABE firmware on **Hitway H11 / H10** and **Ausom DT2 / DT2 Pro** displays with the **VESC Display Edition**, unlocking full live speed readout (`0–199+ km/h`), 15 P-settings, Park mode, custom boot animation, and VESC-aware status icons.
+Replaces the restricted Stock ABE firmware on **Hitway H11 / H10** and **Ausom DT2 / DT2 Pro** displays with the **VESC Display Edition** (`h11Display_vesc.bin`) or **Unlocked Stock** (`h11Display_unlocked.bin`), unlocking full live speed readout (`0–199+ km/h`), unlocked P-settings, **NFC Re-Lock**, Park mode, custom boot animation, and VESC-aware status icons.
 
 ![H11 Display Hardware](media/h11_display_104pct_all_symbols_active.jpg)
 
@@ -17,6 +17,7 @@ Replaces the restricted Stock ABE firmware on **Hitway H11 / H10** and **Ausom D
 | **Startup View** | Starts in `TRIP` view | Starts in `ODO` view |
 | **Boot Animation** | Standard plain startup | Progressive battery bar, blue rings & Matrix ODO decode |
 | **Park Mode (`P`)** | Disabled / not active | Enabled (`PARK` mode with 30 s inactivity auto-park) |
+| **NFC Re-Lock** | Unlock only (must power off to lock) | Tap a paired `P18` NFC tag again while stationary (`0 km/h`, `2.5 s` cooldown) to re-lock & Park |
 | **Bluetooth Icon** | Blinks continuously when idle | OFF when disconnected, solid ON when connected |
 | **Kickstart & Lock Icons** | Standard stock behavior | Kickstart shoe mirrors `P09`; Lock icon only during PIN / NFC |
 | **Warning Triangle** | Standard fault indicator only | Solid ON when Traction Control (`P17`) is OFF; blinks on faults |
